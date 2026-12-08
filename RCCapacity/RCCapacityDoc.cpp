@@ -26,6 +26,7 @@
 #include "stdafx.h"
 #include "..\resource.h"
 #include "RCCapacityDoc.h"
+#include <WBFLTools\StructuredStorageShim.h>
 #include "RCCapacityChildFrame.h"
 #include "BEToolboxStatusBar.h"
 #include "RCCapacity.hh"
@@ -212,7 +213,22 @@ void CRCCapacityDoc::OnCloseDocument()
    CBEToolboxDoc::OnCloseDocument();
 }
 
-HRESULT CRCCapacityDoc::WriteTheDocument(IStructuredSave* pStrSave)
+bool CRCCapacityDoc::WriteTheDocument(WBFL::System::IStructuredSave* pStrSave)
+{
+   // the data still persists through COM, so use the WBFLTools persistence shim
+   WBFL::Tools::ThrowIfSaveFailed(WriteTheDocumentCom(WBFL::Tools::WrapAsCom(pStrSave)));
+   return true;
+}
+
+WBFL::EAF::Broker::LoadResult CRCCapacityDoc::LoadTheDocument(WBFL::System::IStructuredLoad* pStrLoad)
+{
+   // the data still persists through COM, so use the WBFLTools persistence shim
+   HRESULT hr = LoadTheDocumentCom(WBFL::Tools::WrapAsCom(pStrLoad));
+   WBFL::Tools::ThrowIfLoadFailed(hr);
+   return hr == S_FALSE ? WBFL::EAF::Broker::LoadResult::Modified : WBFL::EAF::Broker::LoadResult::Success;
+}
+
+HRESULT CRCCapacityDoc::WriteTheDocumentCom(IStructuredSave* pStrSave)
 {
    HRESULT hr = pStrSave->BeginUnit(_T("RCCapacity"),1.0);
    if ( FAILED(hr) )
@@ -309,7 +325,7 @@ HRESULT CRCCapacityDoc::WriteTheDocument(IStructuredSave* pStrSave)
    return S_OK;
 }
 
-HRESULT CRCCapacityDoc::LoadTheDocument(IStructuredLoad* pStrLoad)
+HRESULT CRCCapacityDoc::LoadTheDocumentCom(IStructuredLoad* pStrLoad)
 {
    HRESULT hr = pStrLoad->BeginUnit(_T("RCCapacity"));
    if ( FAILED(hr) )
