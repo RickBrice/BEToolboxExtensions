@@ -529,11 +529,11 @@ std::unique_ptr<WBFL::Geometry::Shape> CRCCapacityDoc::CreateBeamShape(const Mod
       //CComPtr<INUBeam> beam;
       //CreateBeam(modelData.dimensions, &beam);
       //beam.QueryInterface(ppShape);
+      return nullptr;
    }
-   else
-   {
-      ATLASSERT(false);
-   }
+
+   ATLASSERT(false);
+   return nullptr;
 }
 
 Float64 CRCCapacityDoc::GetStrandDiameter(StrandSize size) const
