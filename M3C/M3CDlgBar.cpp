@@ -132,7 +132,7 @@ void CM3CDlgBar::DoDataExchange(CDataExchange* pDX)
    DDX_CBItemData(pDX, IDC_TENDON_TYPE, strandKey);
    if (pDX->m_bSaveAndValidate)
    {
-      m_ProblemParams.pStrand = pPool->GetStrand(strandKey);
+      m_ProblemParams.pStrand = pPool->FindStrand(strandKey);
    }
    DDX_UnitValueAndTag(pDX, IDC_TENDON_DIAMETER, IDC_TENDON_DIAMETER_UNIT, m_ProblemParams.Tendon_Ring_Diameter, pDispUnits->ComponentDim);
    DDX_Text(pDX, IDC_TENDON_N, m_ProblemParams.Tendon_nStrands);

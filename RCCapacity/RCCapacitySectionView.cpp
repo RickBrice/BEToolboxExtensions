@@ -136,7 +136,7 @@ void CRCCapacitySectionView::Update()
       {
          WBFL::Geometry::Circle circle;
 
-         const auto* pBar = WBFL::LRFD::RebarPool::GetInstance()->GetRebar(modelData.RebarType, modelData.RebarGrade, rebar.size);
+         const auto* pBar = WBFL::LRFD::RebarPool::GetInstance()->FindRebar(modelData.RebarType, modelData.RebarGrade, rebar.size);
          circle.SetRadius(pBar->GetNominalDimension() / 2);
          circle.Move(WBFL::Geometry::Shape::LocatorPoint::CenterCenter, WBFL::Geometry::Point2d(x, y));
 
