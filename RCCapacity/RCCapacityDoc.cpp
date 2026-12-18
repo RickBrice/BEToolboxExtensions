@@ -871,11 +871,10 @@ void CRCCapacityDoc::Update(ConcreteModel concreteModel) const
    else
    {
       // use the generalized form of the stress-strain model
-      auto strand = std::make_shared<WBFL::Materials::RambergOsgoodModel>(_T("Strand"));
-      strand->SetModelParameters(m_ModelData.A, m_ModelData.B, m_ModelData.C, m_ModelData.Eps, m_ModelData.fpu, -1.0, m_ModelData.esu);
       // note: strand doesn't really fail in compression so make the compression strain limit (minStrain) -1
       // to not exceed the strain limit during analysis
-      m_ssStrand = strand;
+      WBFL::Materials::RambergOsgoodParameters parameters{ m_ModelData.A, m_ModelData.B, m_ModelData.C, m_ModelData.Eps, m_ModelData.fpu, -1.0, m_ModelData.esu };
+      m_ssStrand = std::make_shared<WBFL::Materials::RambergOsgoodModel>(_T("Strand"), parameters);
    }
 
 
